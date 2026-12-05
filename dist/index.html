@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>박하 · m1nt2midnight</title>
+  <meta name="description" content="박하의 성향글 — Info, NG, Dream, List">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" href="assets/profile-dream.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="entrance" class="entrance">
+    <button id="enter" class="enter" aria-label="박하의 성향글 열기"><img src="assets/entrance.webp" alt="자정의 시간 두 사람 일러스트" fetchpriority="high"></button>
+  </main>
+  <main id="feed" class="feed" hidden>
+    <header class="masthead"><button id="home" class="wordmark" aria-label="첫 화면으로">mintstagram</button><span class="header-id">@m1nt2midnight</span><button class="icon" id="top-heart" aria-label="좋아요" aria-pressed="false"></button></header>
+    <nav class="highlights" aria-label="성향글 섹션">
+      <button class="highlight" data-section="Info" aria-pressed="true"><span class="ring"><img src="assets/info.webp" alt=""></span><span>Info</span></button>
+      <button class="highlight" data-section="NG" aria-pressed="false"><span class="ring"><img src="assets/ng.webp" alt=""></span><span>NG</span></button>
+      <button class="highlight" data-section="Dream" aria-pressed="false"><span class="ring"><img src="assets/dream.webp" alt=""></span><span>Dream</span></button>
+      <button class="highlight" data-section="List" aria-pressed="false"><span class="ring"><img src="assets/list.webp" alt=""></span><span>List</span></button>
+    </nav>
+    <article class="post" aria-label="선택한 성향글">
+      <header class="post-header"><span class="profile-ring"><img id="profile" src="assets/profile-info.webp" alt="박하 프로필"></span><div class="identity"><strong>박하</strong><span>@m1nt2midnight</span></div><span id="section-label">Info</span></header>
+      <section id="text-content" class="text-content" aria-labelledby="text-title"><div class="eyebrow">ABOUT ME</div><h1 id="text-title">Info<span>✳</span></h1><div id="paragraphs"></div><span class="end-mark">m1nt2midnight</span></section>
+      <section id="dream-content" hidden aria-label="Dream 사진 게시글">
+        <div class="carousel" tabindex="0" aria-label="드림 사진. 좌우 방향키로 넘기기"><img id="dream-photo" src="assets/midnight.webp" alt="자정의 시간 — 이자헌 드림 일러스트"><span id="counter" class="counter">1 / 2</span><button id="previous" class="carousel-button previous" aria-label="이전 사진" hidden>‹</button><button id="next" class="carousel-button next" aria-label="다음 사진">›</button></div>
+      </section>
+      <div class="post-tools"><button class="icon" id="like" aria-label="좋아요" aria-pressed="false"></button><button class="icon" id="share" aria-label="사이트 링크 공유"></button><div class="dots" id="dots" hidden><button aria-label="첫 번째 사진" aria-pressed="true"></button><button aria-label="두 번째 사진" aria-pressed="false"></button></div><button class="icon bookmark" id="save" aria-label="게시글 저장" aria-pressed="false"></button></div>
+      <div id="caption" class="caption" hidden><h2 id="dream-title">자정의 시간</h2><p><strong>박하</strong> <span id="dream-description"></span></p></div>
+      <footer class="post-footer"><span id="footer-section">Info</span><span>박하의 작은 기록</span></footer>
+    </article>
+    <footer class="site-footer">박하 <span>·</span> @m1nt2midnight</footer>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
