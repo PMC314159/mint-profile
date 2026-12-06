@@ -47,7 +47,7 @@
     if(s.type==='text')fields.append(field('본문 · 빈 줄로 문단 구분',s.body,v=>{s.body=v;update()},'textarea'));
     else if(s.type==='list'){
       fields.append(field('리스트 · 한 줄에 항목 하나',s.body,v=>{s.body=v;update()},'textarea'));
-      fields.append(Object.assign(document.createElement('p'),{className:'help',textContent:'장르 | 이름 형식으로 적으면 위아래 두 줄로 표시돼요. 구분 기호 없이 한 줄만 적어도 됩니다.'}));
+      fields.append(Object.assign(document.createElement('p'),{className:'help',textContent:'예: 은혼 | 오키타 소고. 세로선(|) 앞에는 장르, 뒤에는 이름을 적습니다. 화면에서는 두 줄로 나뉘어 보여요. 이름만 한 줄씩 적어도 됩니다.'}));
       fields.append(button('가나다순 정렬',()=>{s.body=s.body.split('\n').filter(t=>t.trim()).sort((a,b)=>a.localeCompare(b,'ko')).join('\n');categoryEditor();update()},''));
     }else{
       const heading=document.createElement('div');heading.className='section-heading';heading.append(Object.assign(document.createElement('h2'),{textContent:'게시글 사진'}),button('+ 사진 추가',()=>{if(s.posts.length>=100)return notice('사진은 카테고리마다 100장까지 추가할 수 있어요.');s.posts.push({id:uid(),image:'',title:'새 이야기',description:'',alt:''});categoryEditor();update(true)}));fields.append(heading);
@@ -68,7 +68,7 @@
   function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
   function exportHTML(){const html=T.render(config);if(new Blob([html]).size>9.8*1024*1024)throw new Error('완성 파일이 10MB를 넘어요. 사진 수나 이미지 크기를 줄여 주세요.');return html}
   $('download').onclick=()=>{try{download('index.html',exportHTML(),'text/html;charset=utf-8');notice('index.html을 내려받았어요. 나루 파일 편집기에 올려 주세요.')}catch(e){notice(e.message)}};
-  $('backup').onclick=()=>{download('story-profile-work.json',JSON.stringify(T.normalize(config),null,2),'application/json');notice('다시 편집할 수 있는 작업 파일을 저장했어요.')};
+  $('backup').onclick=()=>{download('story-profile-work.json',JSON.stringify(T.normalize(config),null,2),'application/json');notice('편집 내용을 작업 파일로 저장했습니다. 나중에 작업 불러오기로 열어 주세요.')};
   $('import-button').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('import').click()}};
   $('import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>25*1024*1024)throw new Error('작업 파일은 25MB 이하로 선택해 주세요.');const next=T.normalize(JSON.parse(await f.text()));if(!confirm('현재 작업을 불러온 작업으로 바꿀까요?'))return;config=next;selected=config.categories[0].id;hydrate();update(true);notice('작업을 불러왔어요.')}catch(e){notice(e.message||'작업 파일을 확인해 주세요.')}finally{e.target.value=''}};
   $('add-category').onclick=()=>{if(config.categories.length>=100)return notice('카테고리는 100개까지 만들 수 있어요.');const s={id:uid(),name:'새 카테고리',eyebrow:'',type:'text',body:'',thumbnail:'',profile:'',posts:[]};config.categories.push(s);selected=s.id;refreshCategories();update(true);$('category-tabs').lastElementChild.scrollIntoView({block:'nearest',inline:'end'})};
@@ -80,7 +80,7 @@
     try{
       if(!sdk?.propose)throw new Error('나루 연결 스크립트를 불러오지 못했어요. 새로고침 후 다시 누르거나 HTML 다운로드를 이용해 주세요.');
       const target=$('target').value.trim().replace(/^\/+|\/+$/g,'');
-      if(target&&(target.split('/').some(s=>!s||s==='.'||s==='..'||s.startsWith('_')||s.startsWith('.'))||/[\\?#:%]/.test(target)))throw new Error('적용 폴더는 profile/처럼 적어 주세요. 특수 경로나 숨김 폴더는 사용할 수 없어요.');
+      if(target&&(target.split('/').some(s=>!s||s==='.'||s==='..'||s.startsWith('_')||s.startsWith('.'))||/[\\?#:%]/.test(target)))throw new Error('올릴 위치에는 profile처럼 폴더 이름만 적어 주세요. 첫 화면으로 쓰려면 비워 두면 됩니다.');
       const html=exportHTML();$('launch').disabled=true;
       const result=await sdk.propose({maker:'story-profile',title:config.pageTitle||config.title||'성향글',...(target?{target:target+'/'}:{}),files:[{path:'index.html',data:html}]});
       if(result.applied){notice('나루에 적용했어요. '+result.url);const a=document.createElement('a');a.href=result.url;a.target='_blank';a.rel='noopener';a.textContent='적용한 사이트 열기';$('notice').append(document.createTextNode(' '),a);$('notice').style.background='#362d43';a.style.color='#e4c9ff'}else notice('적용을 취소했어요. 작업은 그대로 남아 있어요.');
