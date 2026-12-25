@@ -89,7 +89,7 @@ function retroSite(config,preview,art){
     const desk=el('main','desk'),title=c?nameOf(c)+' - '+config.title:config.title;
     if(!params.min){
       const f=el('div','frame'+(marks?' has-marks':'')+(c?' reading':'')+(params.wide?' wide':'')),w=el('div','win',bar(title),...(c?reading(c):config.home==='grid'?grid():player()));
-      if(c)w.append(el('div','status',el('span','',config.status),el('span','',(cats().indexOf(c)+1)+' / '+cats().length)));else if(config.status)w.append(el('div','status',el('span','',config.status),el('span','',cats().length+'개 항목')));
+      if(c&&config.status)w.append(el('div','status',el('span','',config.status),el('span','',(cats().indexOf(c)+1)+' / '+cats().length)));else if(config.status)w.append(el('div','status',el('span','',config.status),el('span','',cats().length+'개 항목')));
       f.append(w);
       if(marks){const n=el('nav','marks');n.setAttribute('aria-label','북마크');const add=(id,t)=>{const b=el('button','mark',t);b.type='button';if(params.view===id)b.setAttribute('aria-current','page');b.onclick=()=>go(id);n.append(b)};if(config.home!=='none')add('home','Main');cats().forEach(x=>add(x.id,nameOf(x)));f.append(n)}
       desk.append(f);

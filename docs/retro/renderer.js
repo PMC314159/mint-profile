@@ -22,7 +22,7 @@
     night:{name:'밤',win:'#4b4d5c',title:'#15161f',titleEnd:'#4d5fa8',wall:'#1d1e29',accent:'#a9b8f5',paper:'#262834',ink:'#eceef8'}};
   const themeOf=k=>{const{name,...t}=THEMES[k];return t};
   function defaults(){return normalize({
-    title:'성향글.exe',pageTitle:'',status:'읽어 주셔서 감사합니다',font:'pixel',tone:'color',pattern:'dots',wallImage:'',home:'player',bookmarks:true,columns:3,noindex:true,theme:themeOf('navy'),
+    title:'성향글.exe',pageTitle:'',status:'',font:'pixel',tone:'color',pattern:'dots',wallImage:'',home:'player',bookmarks:true,columns:3,noindex:true,theme:themeOf('navy'),
     profile:{name:'이름',handle:'@id',image:'',credit:'',bio:'',rows:[{k:'Age:',v:'성인'},{k:'Style:',v:'문장형 / 느긋한 답장'}],links:[]},
     categories:[
       {id:'info',name:'Info',blocks:[
@@ -45,7 +45,7 @@
     const seen=new Set(),id=v=>{v=s(v,40).replace(/[^\w-]/g,'');if(!v||seen.has(v)||v==='home')v=uid();seen.add(v);return v};
     const t=raw.theme||{},base=themeOf('navy'),theme={};for(const k in base)theme[k]=/^#[0-9a-f]{6}$/i.test(t[k])?t[k]:base[k];
     const p=raw.profile||{};
-    return{version:1,title:s(raw.title,60)||'성향글.exe',pageTitle:s(raw.pageTitle,100),status:s(raw.status,120),font:one(raw.font,['pixel','system']),tone:one(raw.tone,['color','gray','duo']),pattern:one(raw.pattern,['none','dots','check','lines','image']),wallImage:img(raw.wallImage),home:one(raw.home,['player','grid','none']),bookmarks:raw.bookmarks!==false,columns:Math.min(4,Math.max(2,Number(raw.columns)||3)),noindex:raw.noindex!==false,theme,
+    return{version:1,title:s(raw.title,60)||'성향글.exe',pageTitle:s(raw.pageTitle,100),status:raw.status==='읽어 주셔서 감사합니다'?'':s(raw.status,120),font:one(raw.font,['pixel','system']),tone:one(raw.tone,['color','gray','duo']),pattern:one(raw.pattern,['none','dots','check','lines','image']),wallImage:img(raw.wallImage),home:one(raw.home,['player','grid','none']),bookmarks:raw.bookmarks!==false,columns:Math.min(4,Math.max(2,Number(raw.columns)||3)),noindex:raw.noindex!==false,theme,
       profile:{name:s(p.name,50),handle:s(p.handle,60),image:img(p.image),credit:s(p.credit,100),bio:s(p.bio,1000),rows:arr(p.rows,12).map(r=>({k:s(r.k,30),v:s(r.v,200)})),links:arr(p.links,12).map(l=>({label:s(l.label,40),url:s(l.url,500)}))},
       categories:arr(raw.categories,60).map(c=>({id:id(c.id),name:s(c.name,40),image:img(c.image),credit:s(c.credit,100),blocks:arr(c.blocks,60).map(b=>({id:id(b.id),type:one(b.type,['text','table','list','gauge','photos']),title:s(b.title,80),fold:!!b.fold,text:s(b.text,20000),mark:one(b.mark,['dot','check','x']),layout:one(b.layout,['grid','one']),
         rows:arr(b.rows,100).map(r=>({k:s(r.k,80),v:s(r.v,1000),n:Math.min(100,Math.max(0,Math.round(Number(r.n)||0)))})),photos:arr(b.photos,60).map(f=>({image:img(f.image),title:s(f.title,100),text:s(f.text,3000),credit:s(f.credit,100)}))}))}))};
