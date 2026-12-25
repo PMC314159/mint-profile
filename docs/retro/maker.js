@@ -93,7 +93,7 @@
   /* 프로필 */
   function drawMe(){
     const p=cfg.profile;
-    $('p-me').replaceChildren(h('h2',{},'창'),f('창 제목',cfg,'title',{max:60}),f('브라우저 탭 이름 (비우면 창 제목)',cfg,'pageTitle',{max:100}),f('창 아래 한마디',cfg,'status',{max:120}),
+    $('p-me').replaceChildren(h('h2',{},'창'),f('창 제목',cfg,'title',{max:60}),f('브라우저 탭 이름 (비우면 창 제목)',cfg,'pageTitle',{max:100}),f('창 아래 한마디 (비우면 안 보여요)',cfg,'status',{max:120}),
       h('h2',{},'나'),h('div',{cls:'two'},f('이름',p,'name',{max:50}),f('아이디',p,'handle',{max:60})),f('소개',p,'bio',{area:true,max:1000}),
       h('h2',{},'프로필 항목'),rows(p.rows,()=>({k:'',v:''}),{add:'항목',max:12,cells:r=>[f('항목',r,'k',{bare:true,ph:'Age:',cls:'k',max:30}),f('내용',r,'v',{bare:true,ph:'내용',max:200})]}),
       h('h2',{},'프로필 사진'),h('p',{cls:'help'},'메인 화면이 일러스트 목록일 때 보여요.'),image('사진',p,'image',4),
