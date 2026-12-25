@@ -27,3 +27,14 @@ GitHub Pages는 main 브랜치의 `/docs` 폴더를 게시합니다. 수정 후 
 `dist/maker/story-profile-maker.zip`은 메이커를 다른 정적 호스트에서도 실행할 수 있는 파일 묶음입니다. `template.html`은 기본 샘플의 완성 페이지이며, 내려받은 HTML도 Naru의 첫 페이지로 쓸 때는 `index.html` 이름으로 업로드합니다. 메이커 ZIP의 `index.html`은 **편집기**이므로 완성 페이지와 구분해 사용하세요.
 
 Naru의 확인 화면에서 로그인·적용해야 실제 사이트에 게시됩니다. Naru 계정에 대한 실제 적용은 자동으로 실행하지 않습니다.
+
+## 레트로 성향글 메이커
+
+`/retro/`에서 일러스트를 누르면 카테고리가 열리는 옛날 컴퓨터 창 스타일의 성향글을 만들 수 있습니다. 기존 개인 성향글, `/maker/`와 서로 영향을 주지 않습니다.
+
+- `site.css`, `site.js`: 완성된 성향글의 화면과 동작 (미리보기와 결과물에 똑같이 들어감)
+- `renderer.js`: 기본 샘플, 색 묶음, 데이터 검사, HTML 한 파일로 합치기
+- `maker.*`: 편집기, 자동 저장(IndexedDB), 나루에 띄우기(handoff SDK 1.2.0, maker 이름 `retro-profile`)
+- `fonts/`: [Galmuri](https://github.com/quiple/galmuri), SIL OFL 1.1
+
+파일을 `fetch`로 읽으므로 로컬에서는 웹 서버로 열어야 합니다.

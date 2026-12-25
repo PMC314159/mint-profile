@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>레트로 성향글 메이커</title><meta name="description" content="일러스트를 누르면 카테고리가 열리는 레트로 성향글. 꾸민 뒤 나루에 바로 띄워 보세요."><link rel="stylesheet" href="maker.css"></head>
+<body>
+<header class="top"><h1>레트로 성향글 메이커</h1><span id="state" role="status">불러오는 중</span>
+<div class="acts"><button id="backup" class="btn">작업 저장</button><button id="open" class="btn">작업 불러오기</button><input id="file" type="file" accept=".json,application/json" hidden><button id="download" class="btn">HTML 받기</button><button id="launch" class="btn main" disabled>나루에 띄우기</button></div></header>
+<main class="work">
+<section class="edit" aria-label="편집">
+<div class="tabs" role="tablist"><button role="tab" id="tab-cats" aria-controls="p-cats">카테고리</button><button role="tab" id="tab-look" aria-controls="p-look">디자인</button><button role="tab" id="tab-me" aria-controls="p-me">프로필</button><button role="tab" id="tab-up" aria-controls="p-up">올리기</button></div>
+<div id="p-cats" class="panel" role="tabpanel" aria-labelledby="tab-cats"></div>
+<div id="p-look" class="panel" role="tabpanel" aria-labelledby="tab-look" hidden></div>
+<div id="p-me" class="panel" role="tabpanel" aria-labelledby="tab-me" hidden></div>
+<div id="p-up" class="panel" role="tabpanel" aria-labelledby="tab-up" hidden></div>
+</section>
+<section class="show" aria-label="미리보기"><div class="strip"><span>미리보기</span><span class="gap"></span><button id="go-home" class="btn">메인 화면</button><button id="pc" class="btn" aria-pressed="true">PC</button><button id="phone" class="btn" aria-pressed="false">모바일</button></div><div id="stage" class="stage"><iframe id="view" title="성향글 미리보기" sandbox="allow-scripts allow-popups"></iframe></div></section>
+</main>
+<nav class="switch" aria-label="화면 전환"><button class="btn" id="to-edit" aria-pressed="true">편집</button><button class="btn" id="to-view" aria-pressed="false">미리보기</button></nav>
+<div id="note" role="status" hidden></div>
+<script src="site.js"></script><script src="renderer.js"></script><script src="maker.js"></script>
+</body></html>
